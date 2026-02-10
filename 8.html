@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, My Beautiful Mia 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fce7f3, #e0f2fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #fbcfe8, #bfdbfe);
+  transition: opacity 0.8s ease;
+  z-index: 3;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #be185d;
+  margin-bottom: 15px;
+}
+
+.screen p {
+  margin-bottom: 20px;
+  color: #374151;
+}
+
+input {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 15px;
+  width: 200px;
+}
+
+button {
+  padding: 12px 24px;
+  border-radius: 20px;
+  border: none;
+  background-color: #be185d;
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.container {
+  max-width: 720px;
+  padding: 40px 25px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.2s ease;
+  z-index: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #be185d;
+}
+
+.poem p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin: 10px 0;
+  color: #374151;
+  text-indent: 1.5em;
+  white-space: pre-line;
+  position: relative;
+  z-index: 1;
+}
+
+.signature {
+  margin-top: 30px;
+  font-weight: 500;
+  color: #be185d;
+  position: relative;
+  z-index: 1;
+}
+
+.final-message {
+  opacity: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #be185d;
+  margin-top: 25px;
+  transition: opacity 2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  height: 18px;
+}
+
+.emoji {
+  font-size: 100px;
+  margin-bottom: 15px;
+  animation: bounce 1s infinite;
+}
+
+.heart {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: #f87171;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.9;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 480px) {
+  .container { padding: 30px 18px; }
+  h2 { font-size: 1.8rem; }
+  .poem p { font-size: 0.98rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="screen" id="lockScreen">
+  <h1>Enter Our Special Code 🤍</h1>
+  <p>Hint: A date that means everything to us</p>
+  <input type="password" id="passcode" placeholder="Enter passcode">
+  <br>
+  <button onclick="checkPasscode()">Unlock</button>
+  <div class="error" id="errorMsg"></div>
+</div>
+
+<div class="screen" id="tapScreen" style="display:none; z-index:2;">
+  <div class="emoji">🥺</div>
+  <h1>Tap to Reveal 🤍</h1>
+  <p>I wrote this just for you...</p>
+</div>
+
+<div class="container" id="poem">
+  <h2 id="title">My Love, My Mia</h2>
+
+  <!-- Background hearts -->
+  <div id="heartsBackground" style="position:absolute; inset:0; pointer-events:none; z-index:0;"></div>
+
+  <div class="poem" id="poemText">
+    <p>Before you, life was just days passing by.<br>
+    After you, it became something I truly feel.</p>
+
+    <p>You are the calm in my chaos,<br>
+    the light in my uncertain moments,<br>
+    the one who makes ordinary days<br>
+    feel extraordinarily special.</p>
+
+    <p>In your smile, I find peace.<br>
+    In your laugh, I find home.<br>
+    In your arms, I find a place<br>
+    where I am never alone.</p>
+
+    <p>Every moment with you becomes a memory<br>
+    I never want to forget.<br>
+    You are my favorite chapter,<br>
+    my sweetest thought,<br>
+    and the best part of every day.</p>
+
+    <p>If I had to choose again,<br>
+    in every lifetime,<br>
+    in every universe,<br>
+    I would still choose you.</p>
+  </div>
+
+  <p class="signature">Love Always and forever,<br>Annamii</p>
+  <div class="final-message" id="finalMessage">I love you more than words can hold 💖</div>
+</div>
+
+<!-- Embedded SoundCloud player for "Forevermore" by Juris (auto play & loop) -->
+<iframe width="0" height="0" scrolling="no" frameborder="no"
+  allow="autoplay"
+  src="https://w.soundcloud.com/player/?url=https://soundcloud.com/maldit027/forevermore-juris&auto_play=true&loop=true">
+</iframe>
+
+<script>
+const correctPasscode = "0817";
+
+function checkPasscode() {
+  const input = document.getElementById('passcode').value;
+  const lockScreen = document.getElementById('lockScreen');
+  const tapScreen = document.getElementById('tapScreen');
+  const errorMsg = document.getElementById('errorMsg');
+
+  if (input === correctPasscode) {
+    lockScreen.style.display = 'none';
+    tapScreen.style.display = 'flex';
+    tapScreen.addEventListener('click', revealPoem);
+    createHearts();
+  } else {
+    errorMsg.textContent = "Hmm… that’s not it. Try again 🤍";
+  }
+}
+
+function revealPoem() {
+  const tapScreen = document.getElementById('tapScreen');
+  const poem = document.getElementById('poem');
+  tapScreen.style.opacity = '0';
+  setTimeout(() => {
+    tapScreen.style.display = 'none';
+    poem.classList.add('show');
+    document.body.style.overflow = 'auto';
+    document.getElementById('finalMessage').style.opacity = '1';
+    launchConfetti();
+  }, 800);
+}
+
+// Gentle drifting hearts
+function createHearts() {
+  const heartsContainer = document.getElementById('heartsBackground');
+  const colors = ['#fbcfe8','#c7d2fe','#a5f3fc'];
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '🤍';
+    heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.left = Math.random()*100 + '%';
+    heart.style.top = Math.random()*100 + '%';
+    heart.style.fontSize = (Math.random()*25 + 15)+'px';
+    heartsContainer.appendChild(heart);
+
+    const driftX = (Math.random()-0.5)*100;
+    const driftY = (Math.random()-0.3)*-120;
+
+    heart.animate([
+      { transform: 'translate(0,0)', opacity: 0.5 },
+      { transform: `translate(${driftX}px, ${driftY}px)`, opacity: 0 }
+    ], {
+      duration: (Math.random()*5000 + 5000),
+      iterations: 1,
+      easing: 'ease-out'
+    });
+
+    setTimeout(()=>heart.remove(), 10000);
+  }, 600);
+}
+
+// Confetti effect
+function launchConfetti() {
+  for (let i=0; i<100; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti-piece');
+    confetti.style.left = Math.random()*window.innerWidth + 'px';
+    confetti.style.backgroundColor = `hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(confetti);
+    animateConfetti(confetti);
+  }
+}
+
+function animateConfetti(el) {
+  const time = Math.random()*2000 + 3000;
+  el.animate([
+    { transform: `translateY(0) rotate(${Math.random()*360}deg)` },
+    { transform: `translateY(${window.innerHeight + 20}px) rotate(${Math.random()*720}deg)` }
+  ], {
+    duration: time,
+    easing: 'ease-out'
+  });
+  setTimeout(()=>el.remove(), time);
+}
+</script>
+
+</body>
+</html>
